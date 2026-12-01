@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 교원 연수 전자서명부</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 20px 16px 26px;
+      text-align: center;
+      position: relative;
+    }
+
+    .app-header .school-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .app-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      opacity: 0.88;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: -14px auto 40px;
+      padding: 0 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container.wide {
+      max-width: 1020px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .code-input {
+      text-align: center;
+      font-size: 22px !important;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid #bfdbfe;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--primary-light); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover:not(:disabled) { background: #115e59; }
+
+    .btn-danger-ghost {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger-ghost:hover:not(:disabled) { background: #fee2e2; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-banner {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    .meta-banner strong { color: #0f172a; }
+
+    .search-results {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .search-item {
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--primary-light); }
+
+    /* Signature Canvas */
+    .sig-wrapper {
+      position: relative;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background: #ffffff;
+      overflow: hidden;
+      touch-action: none;
+      transition: border-color 0.2s;
+    }
+    .sig-wrapper.active {
+      border-color: var(--primary);
+      border-style: solid;
+    }
+    #sigCanvas {
+      display: block;
+      width: 100%;
+      height: 190px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: #94a3b8;
+      font-size: 14px;
+      gap: 4px;
+    }
+    .sig-baseline {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 36px;
+      border-bottom: 1px solid #e2e8f0;
+      pointer-events: none;
+    }
+
+    .status-box {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-signed { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .status-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    .success-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+    .sig-preview-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 10px;
+      margin: 16px auto;
+      max-width: 280px;
+    }
+    .sig-preview-box img {
+      max-width: 100%;
+      max-height: 90px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 4px 8px;
+    }
+    .footer-links button:hover { color: var(--primary); }
+
+    /* Admin Dashboard */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .admin-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #475569;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 22px; font-weight: 800; color: var(--text); }
+    .stat-box .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat-box.done .num { color: #16a34a; }
+    .stat-box.todo .num { color: #dc2626; }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 10px 10px;
+      text-align: center;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    table.data-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table img.mini-sig {
+      height: 30px;
+      max-width: 110px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    #qrContainer {
+      background: #fff;
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Fullscreen QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-code {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 10px 24px;
+      border-radius: 14px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+    }
+
+    .hidden { display: none !important; }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 2000;
+    }
+
+    /* ================= A4 OFFICIAL PRINT SHEET ================= */
+    .print-sheet {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px;
+      color: #000;
+    }
+    .print-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .print-doc-title {
+      flex: 1;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding-top: 8px;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+    .approval-table {
+      border-collapse: collapse;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .approval-table th, .approval-table td {
+      border: 1px solid #000;
+      text-align: center;
+      padding: 3px 8px;
+    }
+    .approval-table td.sign-space {
+      height: 44px;
+      width: 52px;
+    }
+    .print-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .print-meta-table th, .print-meta-table td {
+      border: 1px solid #000;
+      padding: 5px 8px;
+    }
+    .print-meta-table th {
+      background: #f1f5f9;
+      width: 11%;
+      font-weight: 700;
+      text-align: center;
+    }
+    .print-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .print-one-col {
+      display: block;
+    }
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      table-layout: fixed;
+    }
+    .official-table th, .official-table td {
+      border: 1px solid #000;
+      text-align: center;
+      padding: 2px 4px;
+      height: 29px;
+      vertical-align: middle;
+    }
+    .official-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      height: 26px;
+    }
+    .official-table td img {
+      max-height: 25px;
+      max-width: 94%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .print-one-col .official-table td {
+      height: 36px;
+      font-size: 13px;
+    }
+    .print-one-col .official-table td img {
+      max-height: 32px;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm 10mm; }
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .container, .container.wide {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-sheet {
+        border: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+      .print-meta-table th, .official-table th {
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="school-badge" id="headerSchoolBadge">2026 교원 연수</div>
+    <h1>교원 연수 전자서명부</h1>
+    <p id="headerSubtitle">스마트폰으로 간편하게 연수 서명을 완료하세요</p>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <!-- ==================== 1. 입장 코드 게이트 ==================== -->
+    <section id="viewGate" class="card no-print">
+      <div class="card-title">
+        <span>🔐 연수 입장 코드 입력</span>
+      </div>
+      <p style="font-size: 13.5px; color: var(--muted); margin: 0 0 16px;">
+        개인정보 보호를 위해 연수실에서 안내된 <strong>입장 코드</strong>를 입력해 주세요.
+      </p>
+      <div id="gateError" class="status-box status-error hidden"></div>
+      <form id="gateForm">
+        <div class="form-group">
+          <label for="entryCodeInput">입장 코드</label>
+          <input type="password" id="entryCodeInput" class="code-input" inputmode="text" placeholder="코드 입력" autocomplete="off" required />
+        </div>
+        <button type="submit" id="gateSubmitBtn" class="btn btn-primary btn-block">
+          서명지 입장하기
+        </button>
+      </form>
+      <div class="footer-links">
+        <button type="button" id="openAdminGateBtn">관리자 모드 (서명 현황 · A4 인쇄 · QR)</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 교사 전자서명 화면 ==================== -->
+    <section id="viewSign" class="hidden no-print">
+      <div class="card">
+        <div class="card-title">
+          <span>✍️ 연수 서명 작성</span>
+          <span class="badge badge-blue" id="signProgressBadge">로딩 중...</span>
+        </div>
+
+        <div class="form-group">
+          <label for="trainingSelect">연수 선택</label>
+          <select id="trainingSelect"></select>
+        </div>
+
+        <div id="trainingMetaBanner" class="meta-banner hidden"></div>
+
+        <div class="form-group">
+          <label for="quickSearch">이름 빠른 검색 (선택)</label>
+          <input type="text" id="quickSearch" placeholder="성함을 입력하면 바로 선택됩니다 (예: 안혜정)" autocomplete="off" />
+          <div id="searchResults" class="search-results hidden"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="deptSelect">소속 부서</label>
+            <select id="deptSelect">
+              <option value="">부서를 선택하세요</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nameSelect">성명</label>
+            <select id="nameSelect" disabled>
+              <option value="">먼저 부서를 선택하세요</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="manualInputBox" class="grid-2 hidden">
+          <div class="form-group">
+            <label for="manualDept">소속 부서 직접 입력</label>
+            <input type="text" id="manualDept" placeholder="예: 교무기획부" />
+          </div>
+          <div class="form-group">
+            <label for="manualName">성명 직접 입력</label>
+            <input type="text" id="manualName" placeholder="예: 홍길동" />
+          </div>
+        </div>
+
+        <div id="alreadySignedBox" class="status-box status-signed hidden"></div>
+
+        <div class="form-group">
+          <label style="display:flex; justify-content:space-between; align-items:center;">
+            <span>전자서명 (손가락 또는 마우스로 서명)</span>
+            <button type="button" id="clearSigBtn" class="btn btn-secondary btn-sm">다시 쓰기</button>
+          </label>
+          <div class="sig-wrapper" id="sigWrapper">
+            <canvas id="sigCanvas"></canvas>
+            <div class="sig-baseline"></div>
+            <div class="sig-placeholder" id="sigPlaceholder">
+              <span style="font-size:22px;">✒️</span>
+              <span>이 영역에 정자로 서명해 주세요</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="signError" class="status-box status-error hidden"></div>
+
+        <button type="button" id="submitSignBtn" class="btn btn-primary btn-block" style="padding:14px;">
+          서명 제출하기
+        </button>
+      </div>
+
+      <div class="footer-links">
+        <button type="button" id="logoutGateBtn">입장 코드 다시 입력</button>
+        ·
+        <button type="button" id="switchToAdminBtn">관리자 모드</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 서명 완료 화면 ==================== -->
+    <section id="viewSuccess" class="card success-card hidden no-print">
+      <div class="success-icon">✓</div>
+      <h2 style="margin:0 0 8px; font-size:20px;">연수 서명이 완료되었습니다!</h2>
+      <p id="successDetail" style="margin:0; font-size:14.5px; color:#475569;"></p>
+      <div class="sig-preview-box">
+        <img id="successSigImg" alt="제출한 서명" />
+      </div>
+      <p id="successTime" style="font-size:12.5px; color:var(--muted); margin:0 0 20px;"></p>
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" id="backToSignBtn" class="btn btn-outline">서명 화면으로 돌아가기</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 관리자 로그인 ==================== -->
+    <section id="viewAdminLogin" class="card hidden no-print">
+      <div class="card-title">
+        <span>🛠️ 관리자 로그인</span>
+        <button type="button" id="cancelAdminBtn" class="btn btn-secondary btn-sm">돌아가기</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--muted); margin:0 0 14px;">
+        서명 현황 확인, 새 연수 추가, A4 공문용 서명부 인쇄 및 QR 배포를 위해 관리자 코드를 입력하세요.
+      </p>
+      <div id="adminLoginError" class="status-box status-error hidden"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminCodeInput">관리자 코드</label>
+          <input type="password" id="adminCodeInput" class="code-input" placeholder="관리자 코드" autocomplete="off" required />
+        </div>
+        <button type="submit" id="adminLoginBtn" class="btn btn-primary btn-block">관리자 입장</button>
+      </form>
+    </section>
+
+    <!-- ==================== 5. 관리자 대시보드 ==================== -->
+    <section id="viewAdmin" class="hidden">
+      <div class="card no-print">
+        <div class="card-title" style="flex-wrap:wrap;">
+          <span>🛠️ 연수 서명부 관리자</span>
+          <div class="btn-row">
+            <button type="button" id="adminRefreshBtn" class="btn btn-outline btn-sm">🔄 새로고침</button>
+            <button type="button" id="adminExitBtn" class="btn btn-secondary btn-sm">교사 화면으로</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="adminSheetSelect">관리할 연수 시트 선택</label>
+          <select id="adminSheetSelect"></select>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="status">📊 서명 현황</button>
+          <button type="button" class="admin-tab" data-tab="print">🖨️ A4 인쇄</button>
+          <button type="button" class="admin-tab" data-tab="qr">📱 QR 배포</button>
+          <button type="button" class="admin-tab" data-tab="manage">⚙️ 연수 관리</button>
+        </div>
+
+        <!-- 탭 1: 서명 현황 -->
+        <div id="adminTabStatus">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="num" id="statTotal">0</div>
+              <div class="lbl">전체 대상</div>
+            </div>
+            <div class="stat-box done">
+              <div class="num" id="statSigned">0</div>
+              <div class="lbl">서명 완료</div>
+            </div>
+            <div class="stat-box todo">
+              <div class="num" id="statUnsigned">0</div>
+              <div class="lbl">미서명</div>
+            </div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="adminProgressFill"></div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:12px; align-items:center; justify-content:space-between;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-primary filter-btn" data-filter="all">전체</button>
+              <button type="button" class="btn btn-sm btn-secondary filter-btn" data-filter="signed">완료</button>
+              <button type="button" class="btn btn-sm btn-secondary filter-btn" data-filter="unsigned">미서명</button>
+            </div>
+            <select id="adminDeptFilter" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="all">전체 부서</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:48px;">연번</th>
+                  <th>소속 부서</th>
+                  <th>성명</th>
+                  <th>서명</th>
+                  <th>서명일시</th>
+                  <th style="width:70px;">관리</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 탭 2: A4 인쇄 설정 바 -->
+        <div id="adminTabPrintControls" class="hidden">
+          <div class="btn-row" style="justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div class="btn-row" style="align-items:center;">
+              <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="radio" name="printLayout" value="2col" checked /> 2단 (1장 압축)
+              </label>
+              <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="radio" name="printLayout" value="1col" /> 1단 (큰 서명칸)
+              </label>
+              <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer; margin-left:8px;">
+                <input type="checkbox" id="toggleApprovalBox" checked /> 결재란 포함
+              </label>
+            </div>
+            <button type="button" id="doPrintBtn" class="btn btn-accent">🖨️ A4 인쇄 / PDF 저장</button>
+          </div>
+        </div>
+
+        <!-- 탭 3: QR 배포 -->
+        <div id="adminTabQr" class="hidden">
+          <div class="qr-box">
+            <div style="text-align:center;">
+              <div style="font-size:16px; font-weight:700;" id="qrTitleText">연수 서명지 접속 QR코드</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:2px;">
+                현재 입장 코드: <strong style="color:var(--primary); font-size:15px;" id="qrEntryCodeText">-</strong>
+              </div>
+            </div>
+            <div id="qrContainer"></div>
+            <div style="font-size:12px; color:var(--muted); word-break:break-all; text-align:center;" id="qrUrlText"></div>
+            <div class="btn-row">
+              <button type="button" id="copyUrlBtn" class="btn btn-outline btn-sm">🔗 주소 복사</button>
+              <button type="button" id="openBigQrBtn" class="btn btn-primary btn-sm">📺 연수실 프로젝터용 크게 보기</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 탭 4: 연수 관리 -->
+        <div id="adminTabManage" class="hidden">
+          <div style="border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:18px;">
+            <h3 style="margin:0 0 12px; font-size:15px;">✏️ 현재 연수 정보 및 입장 코드 수정</h3>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>서명부 제목 (인쇄용)</label>
+                <input type="text" id="metaTitleInput" />
+              </div>
+              <div class="form-group">
+                <label>연수 입장 코드 (공통)</label>
+                <input type="text" id="metaEntryCodeInput" />
+              </div>
+              <div class="form-group">
+                <label>연수 일시</label>
+                <input type="text" id="metaDateInput" placeholder="예: 2026. 12. 1.(화) 15:00~16:30" />
+              </div>
+              <div class="form-group">
+                <label>연수 장소</label>
+                <input type="text" id="metaLocationInput" placeholder="예: 본관 2층 시청각실" />
+              </div>
+              <div class="form-group">
+                <label>주관 부서</label>
+                <input type="text" id="metaHostInput" placeholder="예: 교육연구부" />
+              </div>
+            </div>
+            <button type="button" id="saveMetaBtn" class="btn btn-primary">변경사항 저장</button>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 12px; font-size:15px;">➕ 새 연수 서명 시트 추가</h3>
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              구글 스프레드시트에 새로운 연수 탭을 자동 생성하고 교원 명단을 불러옵니다.
+            </p>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>새 연수명 (시트 탭 이름) *</label>
+                <input type="text" id="newSheetName" placeholder="예: 12월 AI 활용 수업 연수" />
+              </div>
+              <div class="form-group">
+                <label>연수 일시</label>
+                <input type="text" id="newSheetDate" placeholder="예: 2026. 12. 10.(목) 15:00" />
+              </div>
+              <div class="form-group">
+                <label>연수 장소</label>
+                <input type="text" id="newSheetLocation" placeholder="예: 시청각실" />
+              </div>
+              <div class="form-group">
+                <label>주관 부서</label>
+                <input type="text" id="newSheetHost" placeholder="예: 과학정보부" />
+              </div>
+            </div>
+            <button type="button" id="createTrainingBtn" class="btn btn-accent">새 연수 시트 만들기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- A4 공문용 출력 영역 (인쇄 탭 선택 시 및 실제 인쇄 시 노출) -->
+      <div id="printPreviewContainer" class="card hidden">
+        <div class="print-sheet" id="printSheetArea"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 프로젝터용 대형 QR 모달 -->
+  <div id="bigQrModal" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div style="font-size:14px; font-weight:700; color:var(--primary);" id="bigQrSchool">교원 연수 전자서명</div>
+      <h2 style="margin:6px 0 18px; font-size:24px;" id="bigQrTitle">연수 서명</h2>
+      <div id="bigQrCanvas" style="display:inline-block; padding:16px; background:#fff; border:1px solid var(--border); border-radius:16px;"></div>
+      <div style="margin-top:16px; font-size:15px; color:#475569;">스마트폰 카메라로 QR코드를 스캔한 뒤 아래 입장 코드를 입력하세요</div>
+      <div class="modal-code" id="bigQrCode">2026</div>
+      <div style="margin-top:24px;">
+        <button type="button" id="closeBigQrBtn" class="btn btn-secondary">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // [설정] 배포된 Google Apps Script 웹 앱 URL을 아래에 입력합니다.
+    // =========================================================================
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqXoxIkuo7ohNXLlVQLo88Omx19LnCXGG4b4gllmnV5NiKKM_t4J-ECTv1c0dVck72/exec';
+
+    const state = {
+      entryCode: sessionStorage.getItem('tts_entry_code') || '',
+      adminCode: sessionStorage.getItem('tts_admin_code') || '',
+      schoolName: '2026 교원 연수',
+      sheets: [],
+      currentSheet: '',
+      meta: {},
+      roster: [],
+      records: [],
+      adminRecords: [],
+      adminEntryCode: '',
+      adminFilter: 'all',
+      adminDept: 'all',
+      adminActiveTab: 'status',
+      hasDrawn: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    async function apiPost(payload) {
+      if (!SCRIPT_URL || SCRIPT_URL.indexOf('https://script.google.com') !== 0) {
+        throw new Error('Apps Script URL이 아직 설정되지 않았습니다.');
+      }
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error('서버 응답을 해석할 수 없습니다. Apps Script 배포 권한(모든 사용자)을 확인해 주세요.');
+      }
+      if (!json.ok) {
+        throw new Error(json.error || '요청 처리 중 오류가 발생했습니다.');
+      }
+      return json;
+    }
+
+    function showView(viewId, isWide) {
+      ['viewGate', 'viewSign', 'viewSuccess', 'viewAdminLogin', 'viewAdmin'].forEach(id => {
+        $(id).classList.toggle('hidden', id !== viewId);
+      });
+      $('mainContainer').classList.toggle('wide', Boolean(isWide));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 전자서명 캔버스 (터치 + 마우스 부드러운 필기 지원)
+    // =========================================================================
+    const canvas = $('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let lastPt = null;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = '#0f172a';
+    }
+
+    function clearCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
+      state.hasDrawn = false;
+      $('sigPlaceholder').classList.remove('hidden');
+      $('sigWrapper').classList.remove('active');
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      lastPt = getPointerPos(e);
+      state.hasDrawn = true;
+      $('sigPlaceholder').classList.add('hidden');
+      $('sigWrapper').classList.add('active');
+      ctx.beginPath();
+      ctx.arc(lastPt.x, lastPt.y, 1.3, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pt = getPointerPos(e);
+      const midX = (lastPt.x + pt.x) / 2;
+      const midY = (lastPt.y + pt.y) / 2;
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.quadraticCurveTo(lastPt.x, lastPt.y, midX, midY);
+      ctx.stroke();
+      lastPt = pt;
+    }
+
+    function endDraw(e) {
+      if (!drawing) return;
+      if (e) e.preventDefault();
+      drawing = false;
+      lastPt = null;
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    canvas.addEventListener('touchend', endDraw, { passive: false });
+    $('clearSigBtn').addEventListener('click', clearCanvas);
+
+    function exportCompactSignature() {
+      // 360x140 투명 배경 PNG로 리사이징하여 시트 셀 용량(50,000자 제한) 안정 확보
+      const out = document.createElement('canvas');
+      out.width = 360;
+      out.height = 140;
+      const octx = out.getContext('2d');
+      octx.clearRect(0, 0, out.width, out.height);
+      octx.drawImage(canvas, 0, 0, out.width, out.height);
+      return out.toDataURL('image/png');
+    }
+
+    // =========================================================================
+    // 교사 서명 흐름
+    // =========================================================================
+    async function loadTeacherData(code, requestedSheet) {
+      const urlSheet = new URLSearchParams(location.search).get('sheet') || '';
+      const data = await apiPost({
+        action: 'init',
+        code: code,
+        sheetName: requestedSheet || urlSheet || state.currentSheet
+      });
+
+      state.entryCode = code;
+      sessionStorage.setItem('tts_entry_code', code);
+      state.schoolName = data.schoolName || '교원 연수';
+      state.sheets = data.sheets || [];
+      state.currentSheet = data.currentSheet;
+      state.meta = data.meta || {};
+      state.roster = data.roster || [];
+      state.records = data.records || [];
+
+      $('headerSchoolBadge').textContent = state.schoolName;
+      renderTeacherUI();
+      showView('viewSign', false);
+      setTimeout(() => { resizeCanvas(); clearCanvas(); }, 40);
+    }
+
+    function renderTeacherUI() {
+      // 연수 선택
+      const tSel = $('trainingSelect');
+      tSel.innerHTML = state.sheets.map(s =>
+        `<option value="${escapeHtml(s)}" ${s === state.currentSheet ? 'selected' : ''}>${escapeHtml(s)}</option>`
+      ).join('');
+
+      // 진행 현황 배지
+      const total = state.records.length;
+      const signedCnt = state.records.filter(r => r.signed).length;
+      $('signProgressBadge').textContent = `서명 완료 ${signedCnt} / ${total}명`;
+
+      // 연수 메타 안내
+      const metaParts = [];
+      if (state.meta.date) metaParts.push(`<span>📅 <strong>일시</strong> ${escapeHtml(state.meta.date)}</span>`);
+      if (state.meta.location) metaParts.push(`<span>📍 <strong>장소</strong> ${escapeHtml(state.meta.location)}</span>`);
+      if (state.meta.host) metaParts.push(`<span>🏢 <strong>주관</strong> ${escapeHtml(state.meta.host)}</span>`);
+      const banner = $('trainingMetaBanner');
+      if (metaParts.length) {
+        banner.innerHTML = metaParts.join('');
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // 부서 목록 구성 (중복 제거, 시트 순서 유지)
+      const depts = [];
+      state.roster.forEach(item => {
+        if (depts.indexOf(item.dept) === -1) depts.push(item.dept);
+      });
+
+      const prevDept = $('deptSelect').value;
+      const prevName = $('nameSelect').value;
+
+      $('deptSelect').innerHTML =
+        '<option value="">부서를 선택하세요</option>' +
+        depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('') +
+        '<option value="__MANUAL__">✏️ 명단에 없음 (직접 입력)</option>';
+
+      if (prevDept && (depts.indexOf(prevDept) !== -1 || prevDept === '__MANUAL__')) {
+        $('deptSelect').value = prevDept;
+        populateNamesForDept(prevDept, prevName);
+      } else {
+        populateNamesForDept('', '');
+      }
+    }
+
+    function findRecord(dept, name) {
+      return state.records.find(r => r.dept === dept && r.name === name);
+    }
+
+    function populateNamesForDept(dept, selectedName) {
+      const nameSel = $('nameSelect');
+      const manualBox = $('manualInputBox');
+      if (dept === '__MANUAL__') {
+        nameSel.innerHTML = '<option value="__MANUAL__">직접 입력</option>';
+        nameSel.disabled = true;
+        manualBox.classList.remove('hidden');
+        updateSignedStatusBanner();
+        return;
+      }
+      manualBox.classList.add('hidden');
+      if (!dept) {
+        nameSel.innerHTML = '<option value="">먼저 부서를 선택하세요</option>';
+        nameSel.disabled = true;
+        updateSignedStatusBanner();
+        return;
+      }
+      const members = state.roster.filter(r => r.dept === dept);
+      nameSel.disabled = false;
+      nameSel.innerHTML =
+        '<option value="">성명을 선택하세요</option>' +
+        members.map(m => {
+          const rec = findRecord(m.dept, m.name);
+          const mark = rec && rec.signed ? ' ✓' : '';
+          return `<option value="${escapeHtml(m.name)}" ${m.name === selectedName ? 'selected' : ''}>${escapeHtml(m.name)}${mark}</option>`;
+        }).join('');
+      updateSignedStatusBanner();
+    }
+
+    function updateSignedStatusBanner() {
+      const box = $('alreadySignedBox');
+      const dept = $('deptSelect').value === '__MANUAL__' ? $('manualDept').value.trim() : $('deptSelect').value;
+      const name = $('deptSelect').value === '__MANUAL__' ? $('manualName').value.trim() : $('nameSelect').value;
+      const rec = (dept && name) ? findRecord(dept, name) : null;
+      if (rec && rec.signed) {
+        box.innerHTML = `✅ <strong>${escapeHtml(name)}</strong> 선생님은 이미 서명을 완료하셨습니다 (${escapeHtml(rec.signedAt)}). 다시 제출하면 최신 서명으로 갱신됩니다.`;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    $('deptSelect').addEventListener('change', (e) => populateNamesForDept(e.target.value, ''));
+    $('nameSelect').addEventListener('change', updateSignedStatusBanner);
+    $('manualDept').addEventListener('input', updateSignedStatusBanner);
+    $('manualName').addEventListener('input', updateSignedStatusBanner);
+
+    $('trainingSelect').addEventListener('change', async (e) => {
+      const target = e.target.value;
+      try {
+        showToast('연수 정보를 불러오는 중...');
+        await loadTeacherData(state.entryCode, target);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // 이름 빠른 검색
+    $('quickSearch').addEventListener('input', (e) => {
+      const q = e.target.value.trim();
+      const box = $('searchResults');
+      if (!q) { box.classList.add('hidden'); return; }
+      const matched = state.roster.filter(r => r.name.indexOf(q) !== -1 || r.dept.indexOf(q) !== -1);
+      if (!matched.length) {
+        box.innerHTML = '<div class="search-item" style="color:var(--muted); cursor:default;">일치하는 교원이 없습니다.</div>';
+      } else {
+        box.innerHTML = matched.slice(0, 12).map(m => {
+          const rec = findRecord(m.dept, m.name);
+          const badge = rec && rec.signed
+            ? '<span class="badge badge-green">완료</span>'
+            : '<span class="badge badge-amber">미서명</span>';
+          return `<div class="search-item" data-dept="${escapeHtml(m.dept)}" data-name="${escapeHtml(m.name)}">
+            <span><strong>${escapeHtml(m.name)}</strong> <span style="color:var(--muted); font-size:12.5px;">(${escapeHtml(m.dept)})</span></span>
+            ${badge}
+          </div>`;
+        }).join('');
+      }
+      box.classList.remove('hidden');
+    });
+
+    $('searchResults').addEventListener('click', (e) => {
+      const item = e.target.closest('.search-item[data-name]');
+      if (!item) return;
+      const dept = item.dataset.dept;
+      const name = item.dataset.name;
+      $('deptSelect').value = dept;
+      populateNamesForDept(dept, name);
+      $('quickSearch').value = '';
+      $('searchResults').classList.add('hidden');
+    });
+
+    // 입장 코드 제출
+    $('gateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = $('entryCodeInput').value.trim();
+      const btn = $('gateSubmitBtn');
+      const errBox = $('gateError');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 확인 중...';
+      try {
+        await loadTeacherData(code);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '서명지 입장하기';
+      }
+    });
+
+    // 전자서명 제출
+    $('submitSignBtn').addEventListener('click', async () => {
+      const errBox = $('signError');
+      errBox.classList.add('hidden');
+
+      const isManual = $('deptSelect').value === '__MANUAL__';
+      const dept = isManual ? $('manualDept').value.trim() : $('deptSelect').value;
+      const name = isManual ? $('manualName').value.trim() : $('nameSelect').value;
+
+      if (!dept || !name) {
+        errBox.textContent = '소속 부서와 성명을 모두 선택(입력)해 주세요.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!state.hasDrawn) {
+        errBox.textContent = '서명란에 손가락 또는 마우스로 서명해 주세요.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const sigData = exportCompactSignature();
+      const btn = $('submitSignBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 서명을 저장하는 중...';
+
+      try {
+        const res = await apiPost({
+          action: 'sign',
+          code: state.entryCode,
+          sheetName: state.currentSheet,
+          dept: dept,
+          name: name,
+          signature: sigData
+        });
+
+        // 로컬 상태 갱신
+        const existing = findRecord(dept, name);
+        if (existing) {
+          existing.signed = true;
+          existing.signedAt = res.signedAt;
+        } else {
+          state.records.push({ no: state.records.length + 1, dept, name, signed: true, signedAt: res.signedAt });
+        }
+
+        $('successDetail').innerHTML = `<strong>${escapeHtml(state.currentSheet)}</strong><br/>${escapeHtml(dept)} · <strong>${escapeHtml(name)}</strong> 선생님`;
+        $('successSigImg').src = sigData;
+        $('successTime').textContent = `제출 일시: ${res.signedAt}`;
+        showView('viewSuccess', false);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '서명 제출하기';
+      }
+    });
+
+    $('backToSignBtn').addEventListener('click', () => {
+      renderTeacherUI();
+      showView('viewSign', false);
+      setTimeout(() => { resizeCanvas(); clearCanvas(); }, 40);
+    });
+
+    $('logoutGateBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('tts_entry_code');
+      state.entryCode = '';
+      $('entryCodeInput').value = '';
+      showView('viewGate', false);
+    });
+
+    // =========================================================================
+    // 관리자 기능 (현황 · A4 공문 인쇄 · QR · 연수 관리)
+    // =========================================================================
+    function openAdminGate() {
+      if (state.adminCode) {
+        loadAdminData(state.adminCode, state.currentSheet).catch(() => showView('viewAdminLogin', false));
+      } else {
+        $('adminLoginError').classList.add('hidden');
+        $('adminCodeInput').value = '';
+        showView('viewAdminLogin', false);
+      }
+    }
+    $('openAdminGateBtn').addEventListener('click', openAdminGate);
+    $('switchToAdminBtn').addEventListener('click', openAdminGate);
+    $('cancelAdminBtn').addEventListener('click', () => {
+      if (state.entryCode) showView('viewSign', false);
+      else showView('viewGate', false);
+    });
+
+    $('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = $('adminCodeInput').value.trim();
+      const btn = $('adminLoginBtn');
+      const errBox = $('adminLoginError');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 확인 중...';
+      try {
+        await loadAdminData(code, state.currentSheet);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '관리자 입장';
+      }
+    });
+
+    async function loadAdminData(adminCode, sheetName) {
+      const data = await apiPost({
+        action: 'adminData',
+        adminCode: adminCode,
+        sheetName: sheetName || state.currentSheet
+      });
+      state.adminCode = adminCode;
+      sessionStorage.setItem('tts_admin_code', adminCode);
+      state.schoolName = data.schoolName || state.schoolName;
+      state.adminEntryCode = data.entryCode || '';
+      state.sheets = data.sheets || [];
+      state.currentSheet = data.currentSheet;
+      state.meta = data.meta || {};
+      state.adminRecords = data.records || [];
+
+      $('headerSchoolBadge').textContent = state.schoolName;
+      renderAdminUI();
+      showView('viewAdmin', true);
+    }
+
+    function renderAdminUI() {
+      // 시트 선택
+      $('adminSheetSelect').innerHTML = state.sheets.map(s =>
+        `<option value="${escapeHtml(s)}" ${s === state.currentSheet ? 'selected' : ''}>${escapeHtml(s)}</option>`
+      ).join('');
+
+      // 통계
+      const total = state.adminRecords.length;
+      const signed = state.adminRecords.filter(r => r.signed).length;
+      const unsigned = total - signed;
+      const pct = total ? Math.round((signed / total) * 100) : 0;
+
+      $('statTotal').textContent = total;
+      $('statSigned').textContent = signed;
+      $('statUnsigned').textContent = unsigned;
+      $('adminProgressFill').style.width = pct + '%';
+
+      // 부서 필터 옵션
+      const depts = [];
+      state.adminRecords.forEach(r => { if (r.dept && depts.indexOf(r.dept) === -1) depts.push(r.dept); });
+      const prevDept = $('adminDeptFilter').value;
+      $('adminDeptFilter').innerHTML = '<option value="all">전체 부서</option>' +
+        depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+      if (depts.indexOf(prevDept) !== -1) $('adminDeptFilter').value = prevDept;
+      state.adminDept = $('adminDeptFilter').value;
+
+      renderAdminTable();
+      renderPrintSheet();
+      renderQrSection();
+
+      // 연수 관리 입력값 채우기
+      $('metaTitleInput').value = state.meta.title || '';
+      $('metaEntryCodeInput').value = state.adminEntryCode || '';
+      $('metaDateInput').value = state.meta.date || '';
+      $('metaLocationInput').value = state.meta.location || '';
+      $('metaHostInput').value = state.meta.host || '';
+    }
+
+    function renderAdminTable() {
+      const rows = state.adminRecords.filter(r => {
+        if (state.adminFilter === 'signed' && !r.signed) return false;
+        if (state.adminFilter === 'unsigned' && r.signed) return false;
+        if (state.adminDept !== 'all' && r.dept !== state.adminDept) return false;
+        return true;
+      });
+
+      const tbody = $('adminTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:24px; color:var(--muted);">표시할 내역이 없습니다.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const sigHtml = r.signed
+          ? (r.signature ? `<img class="mini-sig" src="${r.signature}" alt="서명" />` : '<span class="badge badge-green">완료</span>')
+          : '<span class="badge badge-red">미서명</span>';
+        const actionBtn = r.signed
+          ? `<button type="button" class="btn btn-danger-ghost btn-sm clear-row-btn" data-dept="${escapeHtml(r.dept)}" data-name="${escapeHtml(r.name)}">초기화</button>`
+          : '-';
+        return `<tr>
+          <td>${escapeHtml(r.no)}</td>
+          <td>${escapeHtml(r.dept)}</td>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${sigHtml}</td>
+          <td style="font-size:12px; color:var(--muted);">${escapeHtml(r.signedAt || '-')}</td>
+          <td>${actionBtn}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    $('adminTableBody').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.clear-row-btn');
+      if (!btn) return;
+      const dept = btn.dataset.dept;
+      const name = btn.dataset.name;
+      if (!confirm(`${dept} ${name} 선생님의 서명을 초기화하시겠습니까?`)) return;
+      btn.disabled = true;
+      try {
+        await apiPost({ action: 'clearSign', adminCode: state.adminCode, sheetName: state.currentSheet, dept, name });
+        showToast('서명이 초기화되었습니다.');
+        await loadAdminData(state.adminCode, state.currentSheet);
+      } catch (err) {
+        showToast(err.message);
+        btn.disabled = false;
+      }
+    });
+
+    // 탭 전환
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        state.adminActiveTab = tab;
+        document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b === btn));
+        $('adminTabStatus').classList.toggle('hidden', tab !== 'status');
+        $('adminTabPrintControls').classList.toggle('hidden', tab !== 'print');
+        $('printPreviewContainer').classList.toggle('hidden', tab !== 'print');
+        $('adminTabQr').classList.toggle('hidden', tab !== 'qr');
+        $('adminTabManage').classList.toggle('hidden', tab !== 'manage');
+        if (tab === 'print') renderPrintSheet();
+        if (tab === 'qr') renderQrSection();
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.adminFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'btn btn-sm filter-btn ' + (b === btn ? 'btn-primary' : 'btn-secondary');
+        });
+        renderAdminTable();
+      });
+    });
+
+    $('adminDeptFilter').addEventListener('change', (e) => {
+      state.adminDept = e.target.value;
+      renderAdminTable();
+    });
+
+    $('adminSheetSelect').addEventListener('change', async (e) => {
+      try {
+        showToast('시트 데이터를 불러오는 중...');
+        await loadAdminData(state.adminCode, e.target.value);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('adminRefreshBtn').addEventListener('click', async () => {
+      try {
+        showToast('최신 현황을 불러오는 중...');
+        await loadAdminData(state.adminCode, state.currentSheet);
+        showToast('현황이 업데이트되었습니다.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('adminExitBtn').addEventListener('click', () => {
+      if (state.entryCode) {
+        loadTeacherData(state.entryCode, state.currentSheet).catch(() => showView('viewGate', false));
+      } else {
+        showView('viewGate', false);
+      }
+    });
+
+    // A4 공문용 서명부 렌더링
+    function buildTableHtml(rows) {
+      return `<table class="official-table">
+        <thead>
+          <tr>
+            <th style="width:12%;">연번</th>
+            <th style="width:30%;">소속 부서</th>
+            <th style="width:23%;">성명</th>
+            <th style="width:35%;">서명</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `<tr>
+            <td>${escapeHtml(r.no)}</td>
+            <td>${escapeHtml(r.dept)}</td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${r.signature ? `<img src="${r.signature}" alt="서명" />` : (r.signed ? '서명완료' : '')}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+    }
+
+    function renderPrintSheet() {
+      const layout = document.querySelector('input[name="printLayout"]:checked')?.value || '2col';
+      const showApproval = $('toggleApprovalBox').checked;
+      const total = state.adminRecords.length;
+      const signed = state.adminRecords.filter(r => r.signed).length;
+
+      const approvalHtml = showApproval ? `
+        <table class="approval-table">
+          <tr>
+            <th rowspan="2" style="width:20px; padding:2px;">결<br/>재</th>
+            <th>담당</th>
+            <th>부장</th>
+            <th>교감</th>
+            <th>교장</th>
+          </tr>
+          <tr>
+            <td class="sign-space"></td>
+            <td class="sign-space"></td>
+            <td class="sign-space"></td>
+            <td class="sign-space"></td>
+          </tr>
+        </table>` : '';
+
+      let tablesHtml = '';
+      if (layout === '2col' && state.adminRecords.length > 1) {
+        const half = Math.ceil(state.adminRecords.length / 2);
+        const leftRows = state.adminRecords.slice(0, half);
+        const rightRows = state.adminRecords.slice(half);
+        tablesHtml = `<div class="print-two-col">
+          <div>${buildTableHtml(leftRows)}</div>
+          <div>${buildTableHtml(rightRows)}</div>
+        </div>`;
+      } else {
+        tablesHtml = `<div class="print-one-col">${buildTableHtml(state.adminRecords)}</div>`;
+      }
+
+      $('printSheetArea').innerHTML = `
+        <div class="print-header-row">
+          <div class="print-doc-title">${escapeHtml(state.meta.title || state.currentSheet)}</div>
+          ${approvalHtml}
+        </div>
+        <table class="print-meta-table">
+          <tr>
+            <th>연수명</th>
+            <td colspan="3"><strong>${escapeHtml(state.currentSheet)}</strong></td>
+            <th>참석현황</th>
+            <td style="text-align:center;"><strong>${signed}명</strong> / 총 ${total}명</td>
+          </tr>
+          <tr>
+            <th>일시</th>
+            <td>${escapeHtml(state.meta.date || '-')}</td>
+            <th>장소</th>
+            <td>${escapeHtml(state.meta.location || '-')}</td>
+            <th>주관부서</th>
+            <td style="text-align:center;">${escapeHtml(state.meta.host || '-')}</td>
+          </tr>
+        </table>
+        ${tablesHtml}
+      `;
+    }
+
+    document.querySelectorAll('input[name="printLayout"]').forEach(el => el.addEventListener('change', renderPrintSheet));
+    $('toggleApprovalBox').addEventListener('change', renderPrintSheet);
+    $('doPrintBtn').addEventListener('click', () => {
+      renderPrintSheet();
+      window.print();
+    });
+
+    // QR 생성
+    function getShareUrl() {
+      const base = location.origin + location.pathname;
+      return `${base}?sheet=${encodeURIComponent(state.currentSheet)}`;
+    }
+
+    function renderQrInto(el, url, size) {
+      el.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(el, {
+          text: url,
+          width: size,
+          height: size,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        const img = document.createElement('img');
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(url)}`;
+        img.alt = 'QR코드';
+        img.width = size;
+        img.height = size;
+        el.appendChild(img);
+      }
+    }
+
+    function renderQrSection() {
+      const url = getShareUrl();
+      $('qrTitleText').textContent = `[${state.currentSheet}] 서명지 QR코드`;
+      $('qrEntryCodeText').textContent = state.adminEntryCode || '2026';
+      $('qrUrlText').textContent = url;
+      renderQrInto($('qrContainer'), url, 210);
+    }
+
+    $('copyUrlBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(getShareUrl());
+        showToast('서명지 주소가 복사되었습니다!');
+      } catch (e) {
+        prompt('아래 주소를 복사해 주세요:', getShareUrl());
+      }
+    });
+
+    $('openBigQrBtn').addEventListener('click', () => {
+      $('bigQrSchool').textContent = state.schoolName;
+      $('bigQrTitle').textContent = state.currentSheet;
+      $('bigQrCode').textContent = `입장 코드: ${state.adminEntryCode || '2026'}`;
+      renderQrInto($('bigQrCanvas'), getShareUrl(), 280);
+      $('bigQrModal').classList.remove('hidden');
+    });
+    $('closeBigQrBtn').addEventListener('click', () => $('bigQrModal').classList.add('hidden'));
+    $('bigQrModal').addEventListener('click', (e) => { if (e.target === $('bigQrModal')) $('bigQrModal').classList.add('hidden'); });
+
+    // 연수 메타/입장코드 저장
+    $('saveMetaBtn').addEventListener('click', async () => {
+      const btn = $('saveMetaBtn');
+      btn.disabled = true;
+      btn.textContent = '저장 중...';
+      try {
+        await apiPost({
+          action: 'updateMeta',
+          adminCode: state.adminCode,
+          sheetName: state.currentSheet,
+          title: $('metaTitleInput').value.trim(),
+          entryCode: $('metaEntryCodeInput').value.trim(),
+          date: $('metaDateInput').value.trim(),
+          location: $('metaLocationInput').value.trim(),
+          host: $('metaHostInput').value.trim()
+        });
+        showToast('연수 정보와 입장 코드가 저장되었습니다!');
+        await loadAdminData(state.adminCode, state.currentSheet);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '변경사항 저장';
+      }
+    });
+
+    // 새 연수 시트 생성
+    $('createTrainingBtn').addEventListener('click', async () => {
+      const name = $('newSheetName').value.trim();
+      if (!name) {
+        showToast('새 연수명(시트 이름)을 입력해 주세요.');
+        return;
+      }
+      const btn = $('createTrainingBtn');
+      btn.disabled = true;
+      btn.textContent = '생성 중...';
+      try {
+        const res = await apiPost({
+          action: 'createTraining',
+          adminCode: state.adminCode,
+          sheetName: name,
+          date: $('newSheetDate').value.trim(),
+          location: $('newSheetLocation').value.trim(),
+          host: $('newSheetHost').value.trim()
+        });
+        $('newSheetName').value = '';
+        $('newSheetDate').value = '';
+        $('newSheetLocation').value = '';
+        $('newSheetHost').value = '';
+        showToast(`"${res.currentSheet}" 연수 시트가 생성되었습니다!`);
+        await loadAdminData(state.adminCode, res.currentSheet);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '새 연수 시트 만들기';
+      }
+    });
+
+    // 초기 부팅
+    window.addEventListener('resize', () => {
+      if (!$('viewSign').classList.contains('hidden') && !state.hasDrawn) {
+        resizeCanvas();
+      }
+    });
+
+    (async function boot() {
+      // 서버 핑으로 학교명만 미리 표시 (개인정보 미노출)
+      if (SCRIPT_URL && SCRIPT_URL.indexOf('https://script.google.com') === 0) {
+        fetch(SCRIPT_URL + '?action=ping')
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.ok && d.schoolName) {
+              state.schoolName = d.schoolName;
+              $('headerSchoolBadge').textContent = d.schoolName;
+            }
+          })
+          .catch(() => {});
+      }
+      if (state.entryCode) {
+        try {
+          await loadTeacherData(state.entryCode);
+          return;
+        } catch (e) {
+          sessionStorage.removeItem('tts_entry_code');
+          state.entryCode = '';
+        }
+      }
+      showView('viewGate', false);
+    })();
+  </script>
+</body>
+</html>
